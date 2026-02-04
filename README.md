@@ -3,6 +3,8 @@
 
 This project includes a simple `docker-compose.yml` with a PHP app container and a PostgreSQL database.
 
+![alt text](image.png)
+![alt text](image-1.png)
 1) Start containers:
 
 ```bash
