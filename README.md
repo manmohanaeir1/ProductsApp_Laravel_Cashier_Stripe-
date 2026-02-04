@@ -7,6 +7,56 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Local Development (Docker + PostgreSQL)
+
+This project includes a simple `docker-compose.yml` with a PHP app container and a PostgreSQL database.
+
+1) Start containers:
+
+```bash
+docker compose up -d --build
+```
+
+If you change `docker-compose.yml`, rebuild:
+
+```bash
+docker compose up -d --build
+```
+
+Verify the PHP container has Postgres support:
+
+```bash
+docker compose exec laravel.test php -m | grep -iE '^(pdo_pgsql|pgsql)$'
+```
+
+2) Install PHP deps + generate key + run migrations (inside the app container):
+
+```bash
+docker compose exec laravel.test composer install
+docker compose exec laravel.test php artisan key:generate
+docker compose exec laravel.test php artisan migrate
+```
+
+3) Build frontend assets (Tailwind / Vite):
+
+```bash
+docker compose exec laravel.test npm install
+docker compose exec laravel.test npm run build
+```
+
+App URL: `http://localhost:8009`
+
+If you see a database connection error, clear cached config (inside the container) and retry:
+
+```bash
+docker compose exec laravel.test php artisan optimize:clear
+
+
+
+docker compose exec laravel.test php artisan migrate --seed
+
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
