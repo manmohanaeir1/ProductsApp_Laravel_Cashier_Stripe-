@@ -29,6 +29,8 @@ class PlanSeeder extends Seeder
                 'sort_order' => 10,
                 'is_active' => true,
                 'is_featured' => false,
+                'stripe_product_id' => 'prod_TuoTDPTxyRe3Kv',
+                'stripe_price_id' => 'price_1SwyqnLZXALm3XSqZPKwuSho',
             ]
         );
 
@@ -49,6 +51,7 @@ class PlanSeeder extends Seeder
                 'sort_order' => 20,
                 'is_active' => true,
                 'is_featured' => true,
+                'stripe_product_id' => 'prod_TuoTDPTxyRe3Kv',
             ]
         );
 
@@ -69,8 +72,8 @@ class PlanSeeder extends Seeder
                 'sort_order' => 30,
                 'is_active' => true,
                 'is_featured' => false,
+                'stripe_product_id' => 'prod_TuoTDPTxyRe3Kv',
             ]
         );
     }
 }
-

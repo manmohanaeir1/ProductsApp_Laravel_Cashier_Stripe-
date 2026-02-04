@@ -24,6 +24,29 @@
         </div>
     </div>
 
+    @if ($errors->any())
+        <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <div class="font-medium">Something went wrong</div>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @guest
+        <div class="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 text-sm text-zinc-700">
+            <div class="font-medium text-zinc-900">Login required</div>
+            <div class="mt-1">
+                Checkout requires a logged-in user.
+                @if (app()->environment('local'))
+                    Use <a class="underline" href="{{ route('dev.login') }}">dev login</a> for local testing.
+                @endif
+            </div>
+        </div>
+    @endguest
+
     <div class="mt-10 grid gap-6 md:grid-cols-3">
         @forelse ($plans as $plan)
             <div class="relative rounded-2xl border {{ $plan->is_featured ? 'border-zinc-900 shadow-lg shadow-zinc-900/10' : 'border-zinc-200 shadow-sm' }} bg-white p-6">
@@ -49,12 +72,25 @@
                     </div>
                 </div>
 
-                <a
-                    href="#"
-                    class="mt-6 inline-flex w-full items-center justify-center rounded-xl {{ $plan->is_featured ? 'bg-zinc-900 text-white hover:bg-zinc-800' : 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200' }} px-4 py-2.5 text-sm font-medium"
-                >
-                    Get started
-                </a>
+                @if ($plan->stripe_price_id)
+                    <form method="POST" action="{{ route('checkout.subscribe', $plan) }}" class="mt-6">
+                        @csrf
+                        <button
+                            type="submit"
+                            class="inline-flex w-full items-center justify-center rounded-xl {{ $plan->is_featured ? 'bg-zinc-900 text-white hover:bg-zinc-800' : 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200' }} px-4 py-2.5 text-sm font-medium"
+                        >
+                            Get started
+                        </button>
+                    </form>
+                @else
+                    <button
+                        type="button"
+                        disabled
+                        class="mt-6 inline-flex w-full cursor-not-allowed items-center justify-center rounded-xl bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-500"
+                    >
+                        Coming soon
+                    </button>
+                @endif
 
                 @if (is_array($plan->features) && count($plan->features))
                     <ul class="mt-6 space-y-2 text-sm text-zinc-700">

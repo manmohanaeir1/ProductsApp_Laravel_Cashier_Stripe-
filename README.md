@@ -50,12 +50,34 @@ If you see a database connection error, clear cached config (inside the containe
 
 ```bash
 docker compose exec laravel.test php artisan optimize:clear
-
-
-
 docker compose exec laravel.test php artisan migrate --seed
-
 ```
+
+## Payments (Stripe)
+
+Docs:
+- `docs/stripe-cashier.md`
+
+Quick start (inside Docker):
+
+```bash
+# Run all migrations (includes Cashier)
+docker compose exec laravel.test php artisan migrate
+
+# Seed sample plans (optional)
+docker compose exec laravel.test php artisan db:seed
+
+# Set `stripe_price_id` for each plan (required for checkout)
+docker compose exec laravel.test php artisan tinker
+```
+
+Local test login (local env only):
+
+```bash
+docker compose exec laravel.test php artisan route:list | grep dev/login
+```
+
+Then open: `http://127.0.0.1:8009/dev/login`
 
 ## About Laravel
 
